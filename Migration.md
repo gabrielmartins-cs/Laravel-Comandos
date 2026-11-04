@@ -44,6 +44,21 @@ dossie_teses
 dossie_regras_por_empresa
 
 
+tenho essas tabelas no meu projeto laravel com sqlserver
+dossie_agentes_ia_por_empresa
+dossie_gabarito_e_variaveis
+dossie_configuracoes_das_teses
+dossie_teses
+dossie_regras_por_empresa
+
+gere um arquivo de backup na pasta public em .sql
+
+gere o comando tinker pra isso
+
+$tables = [ 'dossie_teses', 'dossie_configuracoes_das_teses', 'dossie_agentes_ia_por_empresa', 'dossie_gabarito_e_variaveis', 'dossie_regras_por_empresa', ]; $filePath = public_path('backup_dossie_' . date('Y_m_d_His') . '.sql'); $file = fopen($filePath, 'w'); $pdo = DB::connection()->getPdo(); fwrite($file, "-- Backup SQL Server - Gerado em " . date('Y-m-d H:i:s') . "\n\n"); // Força saída imediata no terminal (bypassa o buffer do Tinker) fwrite(STDOUT, "\n=== INICIANDO BACKUP ===\n"); foreach ($tables as $index => $table) { // 1. Contagem rápida $countStmt = $pdo->query("SELECT COUNT_BIG(*) FROM [{$table}] WITH (NOLOCK)"); $total = (int) $countStmt->fetchColumn(); fwrite(STDOUT, "\n[" . ($index + 1) . "/" . count($tables) . "] [{$table}]: {$total} registros encontrados.\n"); if ($total === 0) { fwrite(STDOUT, " -> Tabela vazia, pulando.\n"); continue; } // 2. Busca os dados $stmt = $pdo->query("SELECT * FROM [{$table}] WITH (NOLOCK)"); $firstRow = $stmt->fetch(PDO::FETCH_ASSOC); if (!$firstRow) { continue; } $colsSql = implode(', ', array_map(fn($c) => "[{$c}]", array_keys($firstRow))); fwrite($file, "-- --------------------------------------------------\n"); fwrite($file, "-- Tabela: {$table} ({$total} registros)\n"); fwrite($file, "-- --------------------------------------------------\n"); fwrite($file, "IF OBJECTPROPERTY(OBJECT_ID('{$table}'), 'TableHasIdentity') = 1 SET IDENTITY_INSERT [{$table}] ON;\n\n"); $batch = []; $processed = 0; $currentRow = $firstRow; do { $processed++; $vals = []; foreach ($currentRow as $v) { if ($v === null) { $vals[] = 'NULL'; } elseif (is_int($v) || is_float($v)) { $vals[] = $v; } else { $vals[] = "N'" . str_replace("'", "''", (string) $v) . "'"; } } $batch[] = '(' . implode(', ', $vals) . ')'; // Grava no arquivo e imprime progresso a cada 50 registros if (count($batch) >= 50) { fwrite($file, "INSERT INTO [{$table}] ({$colsSql}) VALUES\n" . implode(",\n", $batch) . ";\n\n"); $batch = []; fwrite(STDOUT, " -> Gravados {$processed} de {$total}...\n"); } } while ($currentRow = $stmt->fetch(PDO::FETCH_ASSOC)); // Grava registros restantes if (!empty($batch)) { fwrite($file, "INSERT INTO [{$table}] ({$colsSql}) VALUES\n" . implode(",\n", $batch) . ";\n\n"); } fwrite($file, "IF OBJECTPROPERTY(OBJECT_ID('{$table}'), 'TableHasIdentity') = 1 SET IDENTITY_INSERT [{$table}] OFF;\n\n"); fwrite(STDOUT, " -> Concluido: {$processed} registros salvos.\n"); } fclose($file); fwrite(STDOUT, "\n=== SUCESSO! ===\nArquivo gerado em:\n{$filePath}\n\n");
+
+
+
 🚩 exibir 10 casos: \
 DB::table('auditoria_aut_dossie')->limit(10)->get()   \
 DB::table('auditoria_aut_dossie') ->orderBy('id', 'desc') ->limit(10) ->get() \
