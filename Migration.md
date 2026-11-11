@@ -93,6 +93,9 @@ file_put_contents(public_path('automacao_dossie/teses_da_csh2.json'), DB::table(
 🚩PEGAR O GABARITO SÓ DAS TESES DA CSH2 \
 file_put_contents(public_path('automacao_dossie/gabarito_csh2.json'), DB::table('dossie_gabarito_e_variaveis')->where('empresa', 'CSH2')->limit(10)->get()->toJson(JSON_PRETTY_PRINT));
 
+🚩PEGAR O COMANDO DAS TESES DA CSH2 \
+file_put_contents(public_path('automacao_dossie/comando_teses_csh2.json'), DB::table('dossie_configuracoes_das_teses')->where('empresa', 'CSH2')->get()->toJson(JSON_PRETTY_PRINT));
+
 🚩CRIAR UM SERVIDOR EM OUTRA PORTA \
 php artisan serve --port=8081 \
 🚩CRIAR UM HOST NA REDE \
