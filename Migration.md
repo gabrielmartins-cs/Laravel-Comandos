@@ -91,7 +91,7 @@ file_put_contents(public_path('automacao_dossie/todas_as_teses_do_banco.json'), 
 file_put_contents(public_path('automacao_dossie/teses_da_csh2.json'), DB::table('dossie_teses')->whereIn('numero_tese', DB::table('dossie_configuracoes_das_teses')->where('empresa', 'CSH2')->pluck('numero_tese'))->get()->toJson(JSON_PRETTY_PRINT));
 
 🚩PEGAR O GABARITO SÓ DAS TESES DA CSH2 \
-file_put_contents(public_path('automacao_dossie/gabarito_csh2.json'), DB::table('dossie_gabarito_e_variaveis')->where('empresa', 'CSH2')->limit(10)->get()->toJson(JSON_PRETTY_PRINT));
+file_put_contents(public_path('automacao_dossie/gabarito_csh2.json'), DB::table('dossie_gabarito_e_variaveis')->where('empresa', 'CSH2')->get()->toJson(JSON_PRETTY_PRINT));
 
 🚩PEGAR O COMANDO DAS TESES DA CSH2 \
 file_put_contents(public_path('automacao_dossie/comando_teses_csh2.json'), DB::table('dossie_configuracoes_das_teses')->where('empresa', 'CSH2')->get()->toJson(JSON_PRETTY_PRINT));
