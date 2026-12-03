@@ -2,6 +2,16 @@
 🚩 COMANDO CRIAR UMA MIGRATION \
 php artisan make:migration incluir_coluna_na_tabela_dossie_processamentos
 
+🚩 COMANDO REFRESH MIGRATION \
+php artisan migrate:refresh --path=database/migrations/2026_12_03_110426_create_dossie_relatorios_rotina.php
+
+php artisan make:migration create_dossie_relatorios_rotina
+
+C:\Users\gabriel.martins\Desktop\DOSSIE_AUTOMACAO\database\
+php artisan migrate --path=database\migrations\2026_12_03_110426_create_dossie_relatorios_rotina.php
+
+
+
 🚩 COMANDO  PARA RODAR A MIGRATION \
 php artisan migrate --path=database/migrations/2026_09_16_152508_create_tabela_configuracoes_gerais_e_prompt_ia.php \
 php artisan migrate --path=database/migrations/2026_09_16_173149_alter_tabela_prompt_ia.php \
@@ -30,6 +40,10 @@ DB::table('dossie_casos_processados')->get(); \
 DB::table('dossie_configuracoes_das_teses')->limit(10)->get()\
 DB::table('dossie_teses')->get(); \
 DB::table('dossie_regras_por_empresa')->get(); \
+
+DB::table('dossie_relatorios_rotina')->get(); \
+
+DossieRelatoriosRotina.php
 
 
 Agora o nome das tabelas é: 
